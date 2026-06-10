@@ -1,0 +1,26 @@
+#Git init for create local repository
+git init
+
+#add the files in stagging 
+git add day-1.txt
+
+#commit the changes in local repo
+git commit -m "day-1 basics of git"
+
+#add remote repo(github)
+git remote add origin https://github.com/madhanvedts-346/git.git
+
+#give the username and access token -> it under setting -->developer settings
+
+#push the commit to github
+git push -u origin main
+
+#create the branch
+git branch dev
+
+#switch to dev branch
+git checkout dev
+
+#list the current branches
+git branch
+
