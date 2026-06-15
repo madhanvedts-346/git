@@ -1,0 +1,52 @@
+#git clone-git clone creates a local copy of a remote Git repository on your machine.
+git clone <repository-url>
+
+#git fetch-git fetch downloads the latest changes from the remote repository without merging them into your current branch.
+git fetch
+
+#git push-git pull fetches the latest changes from a remote repository and automatically merges them into your current branch.(fetch + merge)
+git pull
+
+#git reset-git reset is used to move the current branch (HEAD) to a specific commit and optionally undo changes in the staging area and working directory.
+
+1.git reset --soft -->Moves HEAD to a previous commit, but keeps changes staged.
+git reset --soft HEAD~1
+2.git reset --mixed (default) -->Moves HEAD and unstages changes, but keeps them in your files.
+git reset HEAD~1 (or) git reset --mixed HEAD~1
+3.git reset --hard -->Moves HEAD and permanently discards changes.
+git reset --hard HEAD~1
+
+#Git revert-git revert undoes a commit by creating a new commit that reverses the changes made by the target commit.
+Unlike git reset, it does not rewrite history, making it safe for shared branches.(like cherry-pick)
+git revert <commit-id>
+
+#Recover the deleted commit
+#Step 1: Find the deleted commit
+git reflog
+
+#Step 2: Recover it
+git checkout -b <new-branch> <commit-id>
+
+#Move the current branch back
+git reset --hard <commit-id>
+
+#git stash- git stash temporarily saves your uncommitted changes (modified and staged files) and restores your working directory to a clean state.
+git stash
+
+#save with comand
+git stash -m "test"
+
+#list stash
+git stash list
+
+#Restore the latest stash(message remain in list)
+git stash apply
+
+#Restore the latest stash
+git stash pop
+
+#Delete a stash
+git stash drop stash@{0}
+
+#Delete all stashes
+git stash clear
