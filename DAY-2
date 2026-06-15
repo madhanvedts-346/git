@@ -1,0 +1,12 @@
+#Git merge-it will create extra commit
+git merge dev
+
+#Git rebase-it will not create extra commit and rebase the commit
+git rebase dev
+
+#Git cherrypick
+git cherry-pick <commit-id>
+
+#Git conflect solve
+git config merge.tool vimdiff
+git mergetool
