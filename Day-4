@@ -1,0 +1,118 @@
+A bare repository is a Git repository that contains only version-control metadata and no checked-out working files. It is commonly used as a centralized remote repository where multiple developers can push and pull code.
+
+git init --bare <repo-name>
+
+#after that developer
+#Scenario 1: Bare repository on a shared Linux server
+git clone user@server:/home/git/mydevops.git
+
+#Scenario 2: Bare repository on a shared network drive
+git clone \\fileserver\gitrepos\mydevops.git
+
+.gitignore is a file used to specify intentionally untracked files and directories that Git should ignore. It helps prevent temporary files, build artifacts, logs, IDE settings, and sensitive configuration files from being committed to the repository.
+
+vi .gitignore
+
+# Ignore all .log files
+
+\*.log
+
+# Ignore a specific file
+
+\*.properties
+
+# Maven target directory
+
+target/
+
+git diff is used to view the differences between files, commits, branches, or the working directory and the repository.
+
+#Check changes before staging
+git diff
+
+#Check staged changes
+git diff --staged
+
+#Compare two commits
+git diff <commit1-id> <commit2-id>
+
+#Compare two branches
+git diff main feature
+
+#Compare a specific file
+git diff app.java
+
+#Edit the commit message
+git commit --amend
+
+#edit the last commit author
+git commit --amend --author="John Doe <john@example.com>"
+
+#SSH based on github push or pull
+
+# Generate an SSH key (if you don't have one)
+
+ssh-keygen -t rsa -b 4096 -C "your-email@example.com"
+
+# Start the SSH agent
+
+#Linux
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_rsa
+
+#Windows
+eval $(ssh-agent -s)
+ssh-add ~/.ssh/id_rsa
+
+# Copy your public key
+
+cat ~/.ssh/id_rsa.pub
+
+# Add the key to GitHub
+
+Sign in to GitHub
+Go to Settings → SSH and GPG keys
+Click New SSH Key
+Give it a title (e.g., "Laptop")
+Paste the public key
+Save
+
+# Test the SSH connection
+
+ssh -T git@github.com
+
+# Configure Git (if needed)
+
+git config --global user.name "Madhan R S"
+git config --global user.email "your-email@example.com"
+
+# Add the GitHub repository as remote
+
+git remote add origin git@github.com:USERNAME/REPOSITORY.git
+
+git remote -v
+
+#Fork-A fork is a copy of someone else's repository into your own GitHub account.
+Original Repo
+↓ Fork
+Your Repo
+↓ Clone
+Local Machine
+↓ Push
+Your Repo
+
+#A Pull Request is a request asking the maintainers of the original repository to pull your changes into their repository.
+
+Original Repo
+↑
+Pull Request
+↑
+Your Fork
+
+#Different merge methods
+1.Merge Commit (default)
+2.Squash and Merge-Squash and Merge combines all commits from a feature branch into a single commit before merging into the target branch.
+3.Rebase and Merge-Rebase and Merge reapplies the feature branch commits on top of the latest target branch and then merges them without creating a merge commit.
+
+#GIT FLOW BRANCHING STRATEGY
+Git Flow is a branching strategy that uses dedicated branches for development, releases, and hotfixes. The main branch contains production-ready code, while the develop branch contains ongoing development. Developers create feature branches from develop and merge them back after completion. Before a release, a release branch is created for final testing and bug fixes. If a critical issue occurs in production, a hotfix branch is created from main and merged back into both main and develop
